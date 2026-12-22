@@ -4,6 +4,9 @@ import { camelsOnCarpets, setFlexStyles } from "./cssmode.js";
 import { cssEditorCode, editorCode } from "./editor.js";
 import { loadProgress, saveProgress } from "./progress.js";
 
+// Camel and carpet pictures. Vite adds them to the published build and gives their final URLs.
+const pictures = import.meta.glob("./imges/*.png", { eager: true, query: "?url", import: "default" });
+
 // Shared classes and utility groups used to build the flex layouts.
 const structuralClasses = "absolute inset-0 flex h-full w-full";
 const camelSlotClasses = "relative aspect-square h-1/5 w-1/5 shrink-0";
@@ -64,7 +67,7 @@ function createSlot(color, kind, slotClasses = camelSlotClasses) {
   slot.className = slotClasses;
   const image = document.createElement("div");
   image.className = "h-full w-full bg-center bg-no-repeat";
-  image.style.backgroundImage = `url("/src/imges/${kind}-${color}.png")`;
+  image.style.backgroundImage = `url("${pictures[`./imges/${kind}-${color}.png`]}")`;
   image.style.backgroundSize = kind === "carpet" ? "90% 100%" : "90% 90%";
   slot.append(image);
   return slot;
