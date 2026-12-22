@@ -1,1 +1,38 @@
+/* Load the display font and Tailwind styles */
+@import url("https://fonts.googleapis.com/css2?family=Geist+Pixel&display=swap");
 @import "tailwindcss";
+
+/* Define the custom display font utility */
+@theme {
+  --font-display: "Geist Pixel", sans-serif;
+
+  /* Game colors: change them here and the whole page updates */
+  --color-page: #e4e4e8;
+  --color-board: #bcbcc6;
+  --color-panel: #ffffff;
+  --color-soft: #efeaf7;
+  --color-ink: #2b2735;
+  --color-muted: #5b5767;
+  --color-accent: #6d2fb8;
+  --color-accent-dark: #54228f;
+  --color-success: #54228f;
+}
+
+/* wide: the only layout change. Below 1200px everything stacks; from 1200px the chat sits beside the board */
+@custom-variant wide (@media (width >= 1200px));
+
+/* Board size = screen height minus what must fit with it, but never too small to play */
+:root {
+  /* Stacked: leaves room for the title and input */
+  --board: max(18rem, 100dvh - 12.5rem);
+
+  /* Side by side: leaves room for the title, and stops at 640px so the text never gets squeezed */
+  @variant wide {
+    --board: clamp(18rem, 100dvh - 6.75rem, 40rem);
+  }
+}
+
+/* Keep the scene square and never wider than the page */
+.game-board {
+  width: min(100%, var(--board));
+}
